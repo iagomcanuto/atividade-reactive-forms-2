@@ -1,0 +1,54 @@
+<div class="card bg-dark shadow-sm border-secondary">
+  <div class="card-body p-0">
+    <div class="table-responsive">
+      <table class="table table-dark table-hover mb-0 align-middle">
+        <thead>
+          <tr>
+            <th class="ps-4 text-primary-custom">Nome</th>
+            <th class="text-primary-custom">Telefone</th>
+            <th class="text-primary-custom">E-mail</th>
+            <th class="text-center text-primary-custom">Ações</th>
+          </tr>
+        </thead>
+        <tbody>
+          <ng-container *ngFor="let contato of contatos; let i = index">
+            
+            <!-- Leitura -->
+            <tr *ngIf="indexEdicao !== i">
+              <td class="ps-4">{{ contato.nome }}</td>
+              <td>{{ contato.telefone }}</td>
+              <td>{{ contato.email }}</td>
+              <td class="text-center">
+                <button class="btn btn-sm btn-outline-warning me-2" (click)="habilitarEdicao(i, contato)">
+                  <i class="bi bi-pencil"></i> Editar
+                </button>
+                <button class="btn btn-sm btn-outline-danger" (click)="solicitarExclusao(i)">
+                  <i class="bi bi-trash"></i> Excluir
+                </button>
+              </td>
+            </tr>
+
+            <!-- Edição -->
+            <tr *ngIf="indexEdicao === i" [formGroup]="formEdicao">
+              <td class="ps-3"><input type="text" formControlName="nome" class="form-control form-control-sm text-white bg-dark"></td>
+              <td><input type="tel" formControlName="telefone" class="form-control form-control-sm text-white bg-dark"></td>
+              <td><input type="email" formControlName="email" class="form-control form-control-sm text-white bg-dark"></td>
+              <td class="text-center">
+                <button class="btn btn-sm btn-success me-2" [disabled]="formEdicao.invalid" (click)="confirmarEdicao()">
+                  <i class="bi bi-check-lg"></i> Salvar
+                </button>
+                <button class="btn btn-sm btn-secondary" (click)="cancelarEdicao()">
+                  <i class="bi bi-x-lg"></i> Cancelar
+                </button>
+              </td>
+            </tr>
+
+          </ng-container>
+          <tr *ngIf="contatos.length === 0">
+            <td colspan="4" class="text-center text-secondary py-4">Nenhum contato cadastrado.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>

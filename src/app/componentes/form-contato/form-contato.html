@@ -1,0 +1,23 @@
+<div class="card bg-dark shadow-sm border-secondary mb-4">
+  <div class="card-body p-4">
+    <form [formGroup]="formAgenda" (ngSubmit)="inserir()" class="row g-3 align-items-end">
+      <div class="col-md-4">
+        <label class="form-label text-secondary">Nome *</label>
+        <input type="text" formControlName="nome" class="form-control text-white bg-dark">
+      </div>
+      <div class="col-md-3">
+        <label class="form-label text-secondary">Telefone *</label>
+        <input type="tel" formControlName="telefone" class="form-control text-white bg-dark">
+      </div>
+      <div class="col-md-3">
+        <label class="form-label text-secondary">E-mail *</label>
+        <input type="email" formControlName="email" class="form-control text-white bg-dark">
+      </div>
+      <div class="col-md-2 d-grid">
+        <button type="submit" class="btn btn-primary-custom shadow" [disabled]="formAgenda.invalid">
+          <i class="bi bi-plus-lg me-1"></i> Inserir
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

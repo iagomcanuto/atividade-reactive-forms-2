@@ -1,12 +1,12 @@
-import { Component, signal } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
+import { Component } from '@angular/core';
+import { RouterModule } from '@angular/router';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet],
-  templateUrl: './app.html',
-  styleUrl: './app.css'
+  standalone: true,
+  imports: [RouterModule], // Obrigatório para habilitar as rotas
+  templateUrl: './app.html' // ou app.component.html
 })
 export class App {
-  protected readonly title = signal('atividade-reactive-forms-2');
+  title = 'agenda-contatos';
 }
